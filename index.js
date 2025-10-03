@@ -1,17 +1,22 @@
-const express = require('express')
-const cors = require('cors')
-const app = express()
+const express = require("express");
+const cors = require("cors");
+const authRouter = require("./src/routers/authRouters");
+const connectDB = require("./src/configs/connectDb");
+const errorMiddleHandle = require("./src/middlewares/errorMiddlware");
+const app = express();
+require("dotenv").config();
 
 app.use(cors());
-const PORT = 3001
-app.get('/auth/hello', (_req, res)=>{
-    res.send('<h1>HELLO WORD hihi</h1>')
-})
+app.use(express.json());
+const PORT = 3001;
+app.use("/auth", authRouter);
+connectDB();
 
-app.listen(PORT, (err)=>{
-    if(err){
-        console.log(err)
-        return
-    }
-    console.log(`Server starting ar http://localhost:${PORT}`);
-})
+app.use(errorMiddleHandle);
+app.listen(PORT, (err) => {
+  if (err) {
+    console.log(err);
+    return;
+  }
+  console.log(`Server starting ar http://localhost:${PORT}`);
+});
