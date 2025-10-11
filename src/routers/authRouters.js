@@ -1,6 +1,17 @@
 const Router = require("express");
-const { register } = require("../controllers/authController");
+const {
+  register,
+  login,
+  verification,
+  forgotPassword,
+  handleLoginWithGoogle,
+} = require("../controllers/authController");
 const authRouter = Router();
 
 authRouter.post("/register", register);
+authRouter.post("/login", login);
+// gui data post gui du lieu param
+authRouter.post("/verification", verification);
+authRouter.post("/forgotPassword", forgotPassword);
+authRouter.post("/google-signin", handleLoginWithGoogle);
 module.exports = authRouter;

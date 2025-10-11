@@ -1,7 +1,16 @@
 const { default: mongoose } = require("mongoose");
 
-const UserChema = new mongoose.Schema({
-  fullName: {
+const UserSchema = new mongoose.Schema({
+  name: {
+    type: String,
+  },
+  givenName: {
+    type: String,
+  },
+  familyName: {
+    type: String,
+  },
+  photo: {
     type: String,
   },
   email: {
@@ -25,5 +34,5 @@ const UserChema = new mongoose.Schema({
   },
 });
 
-const UserModel = mongoose.model("users", UserChema);
+const UserModel = mongoose.model("users", UserSchema);
 module.exports = UserModel;
